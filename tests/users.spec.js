@@ -3,7 +3,7 @@ const { app } = require("../server");
 const jwt = require("jsonwebtoken");
 const config = require("../config");
 const mongoose = require("mongoose");
-const mockingoose = require("mockingoose");
+const { mockingoose } = require("mockingoose");
 const User = require("../api/users/users.model");
 const usersService = require("../api/users/users.service");
 

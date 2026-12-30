@@ -12,8 +12,13 @@ class UserService {
     const user = new User(data);
     return user.save();
   }
-  update(id, data) {
-    return User.findByIdAndUpdate(id, data, { new: true });
+  async update(id, data) {
+    const user = await User.findById(id);
+    if (!user) {
+      return null;
+    }
+    user.set(data);
+    return user.save();
   }
   delete(id) {
     return User.deleteOne({ _id: id });

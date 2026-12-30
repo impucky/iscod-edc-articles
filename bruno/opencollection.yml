@@ -1,0 +1,30 @@
+opencollection: 1.0.0
+
+info:
+  name: API Articles
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+docs:
+  content: |-
+    # Collection API des articles
+
+    #### Utilisation :
+
+    Une fois les données de test chargées (`npm run db:seed`), utiliser une des requêtes de login dans `Auth/` pour obtenir et stocker un token avant d'utiliser les autres requêtes 
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

@@ -69,6 +69,13 @@ createApp({
     }
   },
   mounted() {
+    axios.interceptors.response.use(
+      (res) => res,
+      (err) => {
+        if (err.response?.status === 401) this.logout()
+        return Promise.reject(err)
+      }
+    )
     this.load()
   },
   methods: {
@@ -79,6 +86,12 @@ createApp({
       }).then(res => res.data)
       localStorage.setItem('token', token)
       this.load()
+    },
+    logout() {
+      localStorage.removeItem('token')
+      this.userToken = ''
+      this.users = []
+      this.layout = 'login'
     },
     async load() {
       this.userToken = localStorage.getItem('token')

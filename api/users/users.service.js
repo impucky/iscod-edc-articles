@@ -5,33 +5,46 @@ class UserService {
   getAll() {
     return User.find({}, "-password");
   }
+
   get(id) {
     return User.findById(id, "-password");
   }
+
   create(data) {
     const user = new User(data);
+
     return user.save();
   }
+
   async update(id, data) {
     const user = await User.findById(id);
+
     if (!user) {
       return null;
     }
+
     user.set(data);
+
     return user.save();
   }
+
   delete(id) {
     return User.deleteOne({ _id: id });
   }
+
   async checkPasswordUser(email, password) {
     const user = await User.findOne({ email });
+
     if (!user) {
       return false;
     }
-    const bool = await bcrypt.compare(password, user.password);
-    if (!bool) {
+
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
       return false;
     }
+
     return user._id;
   }
 }

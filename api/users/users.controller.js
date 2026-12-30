@@ -48,8 +48,14 @@ class UsersController {
       const id = req.params.id;
       const data = req.body;
       const updatedUser = await usersService.update(id, data);
+
+      if (!updatedUser) {
+        throw new NotFoundError();
+      }
+
       updatedUser.password = undefined;
 
+      req.io.emit("user:update", updatedUser);
       res.json(updatedUser);
     } catch (err) {
       next(err);

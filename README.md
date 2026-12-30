@@ -15,7 +15,7 @@ npm run db:up # Ignorer si MongoDB est déjà lancé en local
 npm run db:seed
 npm run dev
 ```
-L'application est disponible sur [localhost:3000](localhost:3000)
+L'application est disponible sur [localhost:3000](http://localhost:3000)
 
 Deux comptes `admin@test.com` et `user@test.com` sont disponibles avec leur rôle respectif et le mot de passe `12345678`
 

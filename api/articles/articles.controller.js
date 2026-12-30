@@ -50,9 +50,14 @@ class ArticlesController {
 
       const id = req.params.id;
       const data = req.body;
-      const updated = await articlesService.update(id, data);
+      const updatedArticle = await articlesService.update(id, data);
 
-      res.json(updated);
+      if (!updatedArticle) {
+        throw new NotFoundError();
+      }
+
+      req.io.emit("article:update", updatedArticle);
+      res.json(updatedArticle);
     } catch (err) {
       next(err);
     }

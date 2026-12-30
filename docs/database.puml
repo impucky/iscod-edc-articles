@@ -1,0 +1,40 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam nodesep 100
+hide circle
+
+class User {
+  + _id : ObjectId
+  + name : String
+  + password : String {required, minlength=8}
+  + email : String {required, unique, email}
+  + date : Date = Date.now
+  + role : UserRole
+  + age : Number
+}
+
+enum UserRole <<enumeration>> {
+  admin
+  member
+}
+
+class Article {
+  + _id : ObjectId
+  + title : String
+  + content : String
+  + user : ObjectId {ref: User}
+  + status : ArticleStatus
+}
+
+enum ArticleStatus <<enumeration>> {
+  draft
+  published
+}
+
+User -[hidden]right- Article
+
+User " 1" <--- "0..*" Article : user
+User ..> UserRole : " uses"
+Article ..> ArticleStatus : " uses"
+
+@enduml

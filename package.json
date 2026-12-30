@@ -9,8 +9,8 @@
   "scripts": {
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
+    "db:seed": "node scripts/seed.js",
     "dev": "nodemon www/app.js",
-    "seed": "node scripts/seed.js",
     "test": "jest"
   },
   "keywords": [],

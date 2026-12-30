@@ -3,6 +3,7 @@ const UnauthorizedError = require("../../errors/unauthorized");
 const jwt = require("jsonwebtoken");
 const config = require("../../config");
 const usersService = require("./users.service");
+const articlesService = require("../articles/articles.service");
 
 class UsersController {
   async getAll(_req, res, next) {
@@ -79,6 +80,17 @@ class UsersController {
       const token = jwt.sign({ userId }, config.secretJwtToken, { expiresIn: "3d" });
 
       res.json({ token });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getArticles(req, res, next) {
+    try {
+      const id = req.params.id;
+      const articles = await articlesService.getByUser(id);
+
+      res.json(articles);
     } catch (err) {
       next(err);
     }

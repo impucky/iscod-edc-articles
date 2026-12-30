@@ -24,6 +24,8 @@ app.use((req, res, next) => {
 app.use(cors());
 app.use(express.json());
 
+app.get("/api/users/:id/articles", usersController.getArticles);
+
 app.use("/api/users", authMiddleware, userRouter);
 app.use("/api/articles", authMiddleware, articlesRouter);
 app.post("/login", usersController.login);
